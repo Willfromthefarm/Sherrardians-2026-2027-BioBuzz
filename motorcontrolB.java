@@ -74,13 +74,13 @@ public abstract class motorcontrolB extends OpMode {
 
     }
     public void aimrobot(){
-        if(turretandcameracontrolsB.currentDetections.isEmpty()){
-            turretandcameracontrolsB.scan();
+        if(cameraB.currentDetections.isEmpty()){
+            cameraB.scan();
         }
-        if(turretandcameracontrolsB.isDetectionFacingUp){
-            while(turretandcameracontrolsB.targetB != mCLocalization.currentheading) {
-                robot.turretservo.setPosition(turretandcameracontrolsB.degreestoturretservoposition(aPID.calculateCorrection(turretandcameracontrolsB.targetB))); //turns the turret to match the bearing it detects of a target tag cluster, so it points at the cluster. read it and weep, will
-                turretandcameracontrolsB.operate(); //get new positions and recalculate and all that
+        if(cameraB.isDetectionFacingUp){
+            while(cameraB.targetB != mCLocalization.currentheading) {
+                robot.turretservo.setPosition(cameraB.degreestoturretservoposition(aPID.calculateCorrection(cameraB.targetB))); //turns the turret to match the bearing it detects of a target tag cluster, so it points at the cluster. read it and weep, will
+                cameraB.operate(); //get new positions and recalculate and all that
             }
         }
     }

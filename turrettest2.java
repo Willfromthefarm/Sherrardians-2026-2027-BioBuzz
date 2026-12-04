@@ -143,8 +143,8 @@ public class turrettest2 extends LinearOpMode {
                         telemetry.addData("Horizontal Distance", turretandcameracontrolsR.distanceHorToTgt);
                         telemetry.update();
                     }else{
-                        yaw = (float) PID.calculateCorrection(turretandcameracontrolsB.targetB);
-                        telemetry.addData("Horizontal Distance", turretandcameracontrolsB.distanceHorToTgt);
+                        yaw = (float) PID.calculateCorrection(cameraB.targetB);
+                        telemetry.addData("Horizontal Distance", cameraB.distanceHorToTgt);
                         telemetry.update();
                     }
                 }else {
@@ -159,11 +159,11 @@ public class turrettest2 extends LinearOpMode {
                         telemetry.addData("Horizontal Distance", turretandcameracontrolsR.distanceHorToTgt);
                         telemetry.update();
                     }else{
-                        turretandcameracontrolsB.scan();
-                        while(turretandcameracontrolsB.targetB != 0.0) {
-                            turretservo.setPosition(turretPD.calculateCorrection((turretandcameracontrolsB.degreestoturretservoposition(turretandcameracontrolsB.targetB))));
+                        cameraB.scan();
+                        while(cameraB.targetB != 0.0) {
+                            turretservo.setPosition(turretPD.calculateCorrection((cameraB.degreestoturretservoposition(cameraB.targetB))));
                         }
-                        telemetry.addData("Horizontal Distance", turretandcameracontrolsB.distanceHorToTgt);
+                        telemetry.addData("Horizontal Distance", cameraB.distanceHorToTgt);
                         telemetry.update();
                     }
 

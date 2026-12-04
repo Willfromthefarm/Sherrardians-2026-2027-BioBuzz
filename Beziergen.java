@@ -88,4 +88,5 @@ public class Beziergen {
     public static boolean full(){
         return pathQueue.isFull();
     }
+
 }
